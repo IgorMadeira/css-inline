@@ -175,10 +175,8 @@ impl Document {
 
     /// Remove all the children from node and append them to `new_parent`.
     pub(super) fn reparent_children(&mut self, node: NodeId, new_parent: NodeId) {
-        let mut next_child = self[node].first_child;
-        while let Some(child) = next_child {
+        while let Some(child) = self[node].first_child {
             self.append(new_parent, child);
-            next_child = self[child].next_sibling;
         }
     }
 
@@ -282,6 +280,9 @@ impl Document {
     }
 
     /// Serialize the document to HTML string.
+    /// 
+    /// `should_skip_element_options`(BD) - list of style (attribute, value) pairs, if an element matches
+    /// any of them, it and its children will be skipped during serialization.
     pub(crate) fn serialize<W: Write>(
         &self,
         writer: &mut W,

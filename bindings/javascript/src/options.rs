@@ -121,6 +121,8 @@ impl TryFrom<Options> for css_inline::InlineOptions<'_> {
                     Arc::new(css_inline::DefaultStylesheetResolver)
                 }
             },
+            count_table_columns: false,
+            should_skip_element_options: None,
         })
     }
 }

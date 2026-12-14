@@ -6,6 +6,7 @@ pub(crate) mod node;
 mod parser;
 mod selectors;
 pub(crate) mod serializer;
+mod table_columns;
 
 pub(crate) use self::selectors::Specificity;
 use crate::hasher::BuildNoHashHasher;

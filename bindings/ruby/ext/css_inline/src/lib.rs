@@ -78,6 +78,7 @@ fn parse_options<Req>(
         inline_style_tags: kwargs.0.unwrap_or(true),
         keep_style_tags: kwargs.1.unwrap_or(false),
         keep_link_tags: kwargs.2.unwrap_or(false),
+        count_table_columns: false,
         base_url: parse_url(kwargs.3)?,
         load_remote_stylesheets: kwargs.4.unwrap_or(true),
         cache: kwargs
@@ -86,6 +87,7 @@ fn parse_options<Req>(
         extra_css: kwargs.6.map(Cow::Owned),
         preallocate_node_capacity: kwargs.7.unwrap_or(32),
         resolver: Arc::new(rust_inline::DefaultStylesheetResolver),
+        should_skip_element_options: None,
     })
 }
 

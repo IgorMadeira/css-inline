@@ -126,6 +126,7 @@ fn main() -> css_inline::Result<()> {
 - `inline_style_tags`. Specifies whether to inline CSS from "style" tags. Default: `true`
 - `keep_style_tags`. Specifies whether to keep "style" tags after inlining. Default: `false`
 - `keep_link_tags`. Specifies whether to keep "link" tags after inlining. Default: `false`
+- `count_table_columns`. Sets `bd-column-count` on each HTML table before CSS selectors are matched. The count includes declared columns and cell spans; nested tables are counted independently. Empty tables get `0`, and existing counts are replaced. Default: `true`.
 - `base_url`. The base URL used to resolve relative URLs. If you'd like to load stylesheets from your filesystem, use the `file://` scheme. Default: `None`
 - `load_remote_stylesheets`. Specifies whether remote stylesheets should be loaded. Default: `true`
 - `cache`. Specifies cache for external stylesheets. Default: `None`

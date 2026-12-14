@@ -3,3 +3,4 @@ js-binding.d.ts
 target
 wasm
 wasm/dist
+dist

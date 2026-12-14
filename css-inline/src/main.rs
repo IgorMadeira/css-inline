@@ -137,6 +137,7 @@ OPTIONS:
             inline_style_tags: args.inline_style_tags,
             keep_style_tags: args.keep_style_tags,
             keep_link_tags: args.keep_link_tags,
+            count_table_columns: false,
             base_url,
             load_remote_stylesheets: args.load_remote_stylesheets,
             #[cfg(feature = "stylesheet-cache")]
@@ -158,7 +159,6 @@ OPTIONS:
             preallocate_node_capacity: 32,
             resolver: Arc::new(DefaultStylesheetResolver),
             should_skip_element_options: None,
-            
         };
         let inliner = CSSInliner::new(options);
         if args.files.is_empty() {

@@ -225,6 +225,7 @@ impl TryFrom<&CssInlinerOptions> for InlineOptions<'_> {
             inline_style_tags: value.inline_style_tags,
             keep_style_tags: value.keep_style_tags,
             keep_link_tags: value.keep_link_tags,
+            count_table_columns: false,
             base_url: match base_url {
                 Some(url) => Some(Url::parse(url).map_err(|_| InlineOptionsError::InvalidUrl)?),
                 None => None,
@@ -242,6 +243,7 @@ impl TryFrom<&CssInlinerOptions> for InlineOptions<'_> {
             extra_css: extra_css.map(Cow::Borrowed),
             preallocate_node_capacity: value.preallocate_node_capacity,
             resolver: Arc::new(DefaultStylesheetResolver),
+            should_skip_element_options: None,
         })
     }
 }

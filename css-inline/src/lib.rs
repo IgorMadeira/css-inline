@@ -61,6 +61,8 @@ pub struct InlineOptions<'a> {
     pub keep_style_tags: bool,
     /// Keep "link" tags after inlining.
     pub keep_link_tags: bool,
+    /// Set `bd-column-count` on each HTML table before matching CSS selectors.
+    pub count_table_columns: bool,
     /// Used for loading external stylesheets via relative URLs.
     pub base_url: Option<Url>,
     /// Whether remote stylesheets should be loaded or not.
@@ -91,6 +93,7 @@ impl<'a> std::fmt::Debug for InlineOptions<'a> {
             .field("inline_style_tags", &self.inline_style_tags)
             .field("keep_style_tags", &self.keep_style_tags)
             .field("keep_link_tags", &self.keep_link_tags)
+            .field("count_table_columns", &self.count_table_columns)
             .field("base_url", &self.base_url)
             .field("load_remote_stylesheets", &self.load_remote_stylesheets);
         #[cfg(feature = "stylesheet-cache")]
@@ -123,6 +126,13 @@ impl<'a> InlineOptions<'a> {
     #[must_use]
     pub fn keep_link_tags(mut self, keep_link_tags: bool) -> Self {
         self.keep_link_tags = keep_link_tags;
+        self
+    }
+
+    /// Enable or disable annotating HTML tables with their column count.
+    #[must_use]
+    pub fn count_table_columns(mut self, count_table_columns: bool) -> Self {
+        self.count_table_columns = count_table_columns;
         self
     }
 
@@ -187,6 +197,7 @@ impl Default for InlineOptions<'_> {
             inline_style_tags: true,
             keep_style_tags: false,
             keep_link_tags: false,
+            count_table_columns: true,
             base_url: None,
             load_remote_stylesheets: true,
             #[cfg(feature = "stylesheet-cache")]
@@ -351,11 +362,14 @@ impl<'a> CSSInliner<'a> {
         target: &mut W,
         mode: InliningMode,
     ) -> Result<()> {
-        let document = Document::parse_with_options(
+        let mut document = Document::parse_with_options(
             html.as_bytes(),
             self.options.preallocate_node_capacity,
             mode,
         );
+        if self.options.count_table_columns {
+            document.annotate_table_columns();
+        }
         // CSS rules may overlap, and the final set of rules applied to an element depend on
         // selectors' specificity - selectors with higher specificity have more priority.
         // Inlining happens in two major steps:
